@@ -44,3 +44,31 @@
 .srs-accordion-links button.active{background:#1f6344;border-color:#1f6344;color:#fff}
 @media(max-width:600px){.report-disease-accordion>summary,.report-method-accordion>summary{padding:11px}.srs-accordion-nav summary{align-items:flex-start;flex-wrap:wrap}.srs-accordion-nav summary small{width:100%}}
 @media print{.report-accordion-tree,.srs-accordion-nav{display:none!important}}
+
+/* Visual hierarchy and touch targets for report accordions */
+.report-accordion-tree{gap:12px}
+.report-disease-accordion{box-shadow:0 2px 10px rgba(20,55,39,.045)}
+.report-disease-accordion>summary{min-height:50px;background:linear-gradient(110deg,#f2f8f4,#fff);color:#173f31}
+.report-disease-accordion>summary>span{font-size:14px}
+.report-method-accordion{border-color:#e4ece6}
+.report-method-accordion>summary{min-height:44px;color:#315b48}
+.report-round-list .saved-row{display:flex;align-items:stretch;gap:8px;padding:7px;border:1px solid #e6eee8;border-radius:12px;background:#fff}
+.report-round-list .saved-row-open{flex:1;text-align:right;border:0;border-radius:9px;padding:10px;background:transparent;display:grid;gap:6px;min-width:0}
+.report-round-list .saved-row-open.active{background:#edf6f0;box-shadow:inset -3px 0 #286747}
+.report-round-list .saved-row-open>span{font-weight:700;color:#244a37}
+.report-round-list .saved-row-open>small{color:#718077;line-height:1.7}
+.report-round-list .saved-row-open>b:last-child{font-size:11px;color:#28704c}
+.report-round-list .saved-row .link-button{align-self:center;min-width:48px}
+.srs-accordion-nav{gap:10px}
+.srs-accordion-nav details{box-shadow:0 2px 10px rgba(20,55,39,.04)}
+.srs-accordion-nav summary{min-height:48px;background:linear-gradient(110deg,#f2f8f4,#fff);color:#173f31}
+.srs-accordion-nav summary span{font-size:13px}
+.srs-accordion-links button{min-height:40px;transition:background .15s ease,border-color .15s ease}
+.srs-accordion-links button:focus-visible,.report-round-list button:focus-visible,.report-disease-accordion>summary:focus-visible,.report-method-accordion>summary:focus-visible{outline:3px solid #75ad8b;outline-offset:2px}
+@media(max-width:600px){
+ .report-round-list .saved-row{gap:4px;padding:5px}
+ .report-round-list .saved-row-open{padding:9px 8px}
+ .report-round-list .saved-row .link-button{min-width:42px}
+ .srs-accordion-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .srs-accordion-links button{width:100%;min-height:44px}
+}
