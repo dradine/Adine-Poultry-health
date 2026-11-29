@@ -20,3 +20,27 @@
 .srs-baseline-confirm input{margin-top:5px;flex:0 0 auto}
 .srs-raw-details{margin-top:12px}
 .srs-raw-details summary{cursor:pointer;font-weight:600;padding:10px}
+
+/* Layered report navigation: keep long reports compact and reveal one focused section. */
+.report-accordion-tree{display:grid;gap:9px}
+.report-disease-accordion,.report-method-accordion{border:1px solid var(--border-color,#dce8e0);border-radius:12px;background:var(--panel-bg,#fff);overflow:hidden}
+.report-disease-accordion>summary,.report-method-accordion>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:13px 15px;font-weight:700}
+.report-disease-accordion>summary::-webkit-details-marker,.report-method-accordion>summary::-webkit-details-marker,.srs-accordion-nav summary::-webkit-details-marker{display:none}
+.report-disease-accordion>summary:after,.report-method-accordion>summary:after,.srs-accordion-nav summary:after{content:'＋';font-size:18px;color:var(--muted,#718077)}
+.report-disease-accordion[open]>summary:after,.report-method-accordion[open]>summary:after,.srs-accordion-nav details[open]>summary:after{content:'−'}
+.report-disease-accordion>summary small,.report-method-accordion>summary small{font-size:11px;color:var(--muted,#718077);font-weight:500;margin-inline-start:auto}
+.report-method-groups{display:grid;gap:8px;padding:0 12px 12px}
+.report-method-accordion{background:var(--surface-muted,#f8fbf9)}
+.report-method-accordion>summary{font-size:13px;padding:11px 12px}
+.report-round-list{padding:0 10px 10px}
+.report-round-list .saved-row{margin-top:8px}
+.srs-accordion-nav{display:grid;gap:8px;margin:14px 0}
+.srs-accordion-nav details{border:1px solid var(--border-color,#dce8e0);border-radius:11px;background:var(--panel-bg,#fff);overflow:hidden}
+.srs-accordion-nav summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:12px 14px;font-weight:700}
+.srs-accordion-nav summary span{flex:1}
+.srs-accordion-nav summary small{font-size:11px;color:var(--muted,#718077);font-weight:400}
+.srs-accordion-links{display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 12px}
+.srs-accordion-links button{border:1px solid var(--border-color,#dce6df);border-radius:9px;padding:8px 11px;background:var(--surface-muted,#f8fbf9);color:var(--text-color,inherit);font-size:12px}
+.srs-accordion-links button.active{background:#1f6344;border-color:#1f6344;color:#fff}
+@media(max-width:600px){.report-disease-accordion>summary,.report-method-accordion>summary{padding:11px}.srs-accordion-nav summary{align-items:flex-start;flex-wrap:wrap}.srs-accordion-nav summary small{width:100%}}
+@media print{.report-accordion-tree,.srs-accordion-nav{display:none!important}}
