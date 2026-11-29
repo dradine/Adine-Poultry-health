@@ -96,12 +96,6 @@ function Trend({runs,selected,vaccinationEvents}:{runs:LocalModelRun[];selected:
   <details className="trend-accordion"><summary>جدول آماری روند</summary><section className="srs-chart-card"><h4>جدول آماری روند</h4>
    {stats.length?<div className="srs-table-wrap"><table className="srs-table"><thead><tr><th>تاریخ نمونه</th><th>سن</th><th>n</th><th>میانگین</th><th>SD</th><th>CV٪</th><th>GMT</th></tr></thead><tbody>{stats.map(z=><tr key={z.run.id}><td>{date(z.date)}</td><td>{f(z.age,0)}</td><td>{f(z.n,0)}</td><td>{f(z.mean)}</td><td>{f(z.sd)}</td><td>{z.cv===null?'—':f(z.cv)+'٪'}</td><td>{z.gmt===null?'—':f(z.gmt)}</td></tr>)}</tbody></table></div>:<p className="srs-note">هنوز دو نوبت هم‌آزمون برای جدول روند موجود نیست.</p>}
   </section></details>
-  <details className="trend-accordion"><summary>خط زمانی واکسیناسیون گله · {events.length} رویداد</summary><section className="srs-chart-card"><h4>خط زمانی واکسیناسیون گله · {events.length} رویداد</h4>
-   {events.length?<div className="context-timeline">{events.map((e,k)=><article key={e.id||k}>
-    <span className="context-date">{e.date?date(e.date):'تاریخ نامشخص'}{e.ageDays!==null?' · روز '+f(e.ageDays,0):''}</span>
-    <div><b>{diseaseName(e.disease)} · {e.product||'محصول ثبت نشده'}</b><p>{[e.platform,e.strain,e.route,e.dose].filter(Boolean).join(' · ')}</p>{e.synthetic&&<small>رویداد فرضی / شبیه‌سازی‌شده</small>}</div>
-   </article>)}</div>:<p className="srs-note">رویداد واکسیناسیون ساختاریافته‌ای برای این گله ثبت نشده است.</p>}
-  </section></details>
  </div>
 }
 
