@@ -73,7 +73,6 @@ function Trend({runs,selected,vaccinationEvents}:{runs:LocalModelRun[];selected:
  const minTime=Math.min(...sampleTimes),maxTime=Math.max(...sampleTimes),timeSpan=maxTime-minTime||1
  const xAt=(value:string)=>40+(Date.parse(value+'T00:00:00Z')-minTime)/timeSpan*440
  const points=stats.map(z=>({x:xAt(z.date),y:125-(z.trend-lo)/span*90}))
- const diseaseName=(v:string)=>({ND:'نیوکاسل',AIV:'آنفلوانزا',IBV:'برونشیت',IBD:'گامبورو'} as Record<string,string>)[v]||v
  const eventMarkers=events.filter(e=>e.date&&Number.isFinite(Date.parse(e.date+'T00:00:00Z'))&&Date.parse(e.date+'T00:00:00Z')>=minTime&&Date.parse(e.date+'T00:00:00Z')<=maxTime).map((e,k)=>({...e,x:xAt(e.date),short:e.disease,index:k}))
  return <div className="trend-context">
   <details className="trend-accordion"><summary>روند توصیفی نوبت‌های هم‌آزمون</summary><section className="srs-chart-card"><h4>روند توصیفی نوبت‌های هم‌آزمون</h4>
