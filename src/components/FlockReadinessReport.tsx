@@ -89,9 +89,9 @@ export default function FlockReadinessReport({ flockId }: Props) {
   const sampleSizes = realRuns.map(run => Number(run.input_snapshot.sampleCount || 0)).filter(Number.isFinite)
   const largestSample = sampleSizes.length ? Math.max(...sampleSizes) : 0
   if (demo) missing.push('این پرونده آموزشی است؛ باید با اطلاعات گله واقعی جایگزین شود.')
-  return <section className="flock-readiness" aria-label="ارزیابی آمادگی داده‌های گله">
+  return <div className="flock-readiness-panels"><details className="flock-report-section readiness-section"><summary><span>آمادگی داده‌ها برای تحلیل و پیشنهاد واکسیناسیون</span><small>کفایت اطلاعات، کیفیت داده و موارد ناقص</small></summary><section className="flock-readiness" aria-label="ارزیابی آمادگی داده‌های گله">
     <header className="flock-readiness-head">
-      <div><span className="tag">ارزیابی کامل بودن پرونده</span><h3>آمادگی داده‌ها برای تحلیل و پیشنهاد واکسیناسیون</h3></div>
+      <div><span className="tag">ارزیابی کامل بودن پرونده</span><h3>ارزیابی کامل بودن پرونده</h3></div>
       <strong className="readiness-status">هنوز آماده تصمیم بالینی نیست</strong>
     </header>
     {!loaded ? <p className="muted">در حال بررسی اطلاعات ذخیره‌شده…</p> : !flock ? <p className="muted">پرونده گله در حافظه محلی این دستگاه پیدا نشد. ابتدا همگام‌سازی ابری را اجرا کنید.</p> : <>
@@ -106,17 +106,6 @@ export default function FlockReadinessReport({ flockId }: Props) {
         <article><small>مشاهدات بالینی</small><b>{fa(counts.clinicalObservations)}</b></article>
         <article><small>داده‌های تولید/سالن</small><b>{fa(counts.timeSeries)}</b></article>
       </div>
-      <h4>وضعیت داده‌ها به تفکیک بیماری</h4>
-      <div className="readiness-diseases">
-        {diseases.map(item => <article key={item.code}>
-          <b>{diseaseNames[item.code]}</b>
-          <span>{fa(item.count)} نوبت واقعی · {fa(item.demoCount)} نوبت شبیه‌سازی‌شده · {fa(item.qc)} نوبت با QC ثبت‌شده</span>
-          {item.code === 'IBD' && <small>برای محاسبه Deventer باید MDA واقعی، نمونه‌گیری تصادفی، کیت/مقیاس سازگار با BTT واکسن و نیمه‌عمر مستند همان جمعیت موجود باشد.</small>}
-          {item.code === 'ND' && <small>برای تفسیر HI باید آنتی‌ژن همولوگ، HAU، تیمار سرم، RBC و پروتکل دقیق ثبت شود؛ ELISA و HI قابل ادغام عددی نیستند.</small>}
-          {item.code === 'IBV' && <small>روند ELISA فقط در همان کیت/مقیاس قابل مقایسه است؛ از تیتر سرمی به‌تنهایی حفاظت مخاطی یا cross-protection استنباط نمی‌شود.</small>}
-          {item.code === 'AIV' && <small>CK121 شناسایی آنتی‌بادی نوع A است و جای HI زیرتیپی H5/H9 یا پایش ویروس را نمی‌گیرد.</small>}
-        </article>)}
-      </div>
       <h4>مواردی که هنوز باید ثبت شوند</h4>
       {missing.length ? <ul className="readiness-missing">{missing.map(item => <li key={item}>{item}</li>)}</ul> : <p className="muted">اطلاعات پایه برای تحلیل اولیه ثبت شده است؛ تأیید دامپزشک و کنترل کیفیت همچنان الزامی است.</p>}
       <details className="readiness-graphs">
@@ -130,5 +119,19 @@ export default function FlockReadinessReport({ flockId }: Props) {
       </details>
       <p className="readiness-foot">برای کیت‌های BioChek، راهنمای RevB 2025 حداقل ۱۸ نمونه برای برآورد کمی گله و ۲۳ نمونه را برای baseline و پیش‌بینی زمان واکسن توصیه می‌کند؛ ۱۵ نمونه فقط برای مشاهده روند پس از ایجاد baseline مناسب است. این توصیه را به کیت‌های دیگر تعمیم ندهید. {largestSample > 0 ? 'بیشترین تعداد نمونه ثبت‌شده در نوبت‌های واقعی: ' + fa(largestSample) + ' .' : 'هنوز تعداد نمونه واقعی ثبت نشده است.'} <a href="https://www.biochek.com/wp-content/uploads/2025/11/BioChek-Poultry-ELISA-Interpretation-Manual-RevB-2025.pdf" target="_blank" rel="noreferrer">راهنمای رسمی BioChek RevB 2025</a> · <a href="https://www.vmd.defra.gov.uk/productinformationdatabase/files/QRD_Documents/QRD-Auth_2715448.PDF" target="_blank" rel="noreferrer">برچسب رسمی Avishield IBD Plus (بریتانیا، ژوئن ۲۰۲۶)</a></p>
     </>}
-  </section>
+  </section></details>
+  <details className="flock-report-section disease-status-section"><summary><span>وضعیت داده‌ها به تفکیک بیماری</span><small>نوبت‌های واقعی، آموزشی و QC هر بیماری</small></summary><section className="flock-disease-status">
+    {!loaded ? <p className="muted">در حال بررسی اطلاعات ذخیره‌شده…</p> : !flock ? <p className="muted">پرونده گله برای نمایش وضعیت بیماری‌ها در دسترس نیست.</p> : <>
+      <div className="readiness-diseases">
+        {diseases.map(item => <article key={item.code}>
+          <b>{diseaseNames[item.code]}</b>
+          <span>{fa(item.count)} نوبت واقعی · {fa(item.demoCount)} نوبت شبیه‌سازی‌شده · {fa(item.qc)} نوبت با QC ثبت‌شده</span>
+          {item.code === 'IBD' && <small>برای محاسبه Deventer باید MDA واقعی، نمونه‌گیری تصادفی، کیت/مقیاس سازگار با BTT واکسن و نیمه‌عمر مستند همان جمعیت موجود باشد.</small>}
+          {item.code === 'ND' && <small>برای تفسیر HI باید آنتی‌ژن همولوگ، HAU، تیمار سرم، RBC و پروتکل دقیق ثبت شود؛ ELISA و HI قابل ادغام عددی نیستند.</small>}
+          {item.code === 'IBV' && <small>روند ELISA فقط در همان کیت/مقیاس قابل مقایسه است؛ از تیتر سرمی به‌تنهایی حفاظت مخاطی یا cross-protection استنباط نمی‌شود.</small>}
+          {item.code === 'AIV' && <small>CK121 شناسایی آنتی‌بادی نوع A است و جای HI زیرتیپی H5/H9 یا پایش ویروس را نمی‌گیرد.</small>}
+        </article>)}
+      </div>
+    </>}
+  </section></details></div>
 }
